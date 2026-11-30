@@ -1,0 +1,10 @@
+---
+// "01 / About" mono label + large gradient title.
+interface Props { n: string; label: string; title: string; note?: string }
+const { n, label, title, note } = Astro.props;
+---
+<div class="mb-10 grid gap-5 border-t border-hair pt-6 lg:mb-14 lg:grid-cols-[220px_1fr_auto] lg:items-end" data-reveal>
+  <p class="label">{n} / {label}</p>
+  <h2 class="text-shine max-w-[720px] text-[36px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[52px]" set:html={title} />
+  {note && <p class="max-w-[300px] text-[14px] leading-[1.6] text-dim">{note}</p>}
+</div>

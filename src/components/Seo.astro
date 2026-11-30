@@ -1,0 +1,26 @@
+---
+import { seo, profile } from '../data/site';
+export interface Props { title?: string; description?: string; image?: string; type?: 'website' | 'article'; noindex?: boolean }
+const { title = seo.title, description = seo.description, image, type = 'website', noindex = false } = Astro.props;
+const site = Astro.site ?? new URL(seo.siteUrl);
+const path = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/(.)\/$/, '$1');
+const canonical = new URL(path, site).href;
+const imageUrl = image ? new URL(image, site).href : undefined;
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, jobTitle: profile.headline, url: seo.siteUrl };
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={profile.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{imageUrl && <meta property="og:image" content={imageUrl} />}
+<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#09090b" />
+<script type="application/ld+json" set:html={JSON.stringify(person)} />

@@ -1,0 +1,80 @@
+---
+import Icon from './Icon.astro';
+import Brand from './Brand.astro';
+import { profile, socials, contact, projects, certifications } from '../data/site';
+const [first, ...rest] = profile.name.split(' ');
+const role = profile.headline.split('|')[0].trim();
+const stats = [
+  { v: '1+', k: 'Year in industry' },
+  { v: '3.45', k: 'GPA · BSc (Hons) IT' },
+  { v: `${projects.length}`, k: 'Projects shipped' },
+  { v: `${certifications.length}`, k: 'Certifications' },
+];
+---
+<section id="home" class="relative isolate overflow-hidden pt-[128px] lg:pt-[150px]">
+  <div aria-hidden="true" class="bg-grid absolute inset-0 -z-10"></div>
+  <div aria-hidden="true" class="absolute left-1/2 top-[-260px] -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-blue-sky/25 blur-[120px]"></div>
+
+  <div class="frame grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+    <div>
+      <ul class="rise flex flex-wrap items-center gap-2" aria-label="Roles">
+        <li class="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(135deg,#1d4ed8,#2563eb_55%,#60a5fa)] py-1.5 pl-1.5 pr-4 text-[14px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(37,99,235,0.8)]">
+          <span class="grid size-7 place-items-center rounded-full bg-white/20"><Icon name="code" class="size-4" stroke={2} /></span>Full Stack Developer
+        </li>
+        <li class="inline-flex items-center gap-2 rounded-full border border-blue/20 bg-blue-soft py-1.5 pl-1.5 pr-4 text-[14px] font-semibold text-blue-deep">
+          <span class="grid size-7 place-items-center rounded-full bg-white text-blue shadow-sm"><Icon name="globe" class="size-4" stroke={2} /></span>Web Developer
+        </li>
+      </ul>
+      <h1 class="rise text-shine mt-7 pb-2 text-[58px] font-semibold leading-[0.9] tracking-[-0.06em] [--d:.08s] sm:text-[88px] lg:text-[104px]">
+        {first}<br />{rest.join(' ')}
+      </h1>
+      <p class="rise mt-6 max-w-[560px] text-[17px] leading-[1.6] text-muted [--d:.16s] sm:text-[18px]">
+        <span class="text-fg">Full stack developer</span> building reliable web apps, from Angular and Spring Boot platforms to offline-first React apps and practical AI tools.
+      </p>
+      <div class="rise mt-9 flex flex-wrap items-center gap-3 [--d:.24s]">
+        <a href="#projects" class="group inline-flex h-12 items-center gap-2.5 rounded-full bg-blue px-6 text-[14px] font-semibold text-white shadow-[0_12px_30px_-10px_rgba(37,99,235,0.7)] transition-all hover:bg-blue-deep">
+          View my work <Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-0.5" stroke={2} />
+        </a>
+        <a href="#contact" class="inline-flex h-12 items-center rounded-full border border-hair px-6 text-[14px] font-semibold text-fg transition-colors hover:bg-blue-soft">Get in touch</a>
+        <span class="mx-1 hidden h-6 w-px bg-hair sm:block"></span>
+        <div class="flex gap-1">
+          {socials.map((s) => (
+            <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={s.label} class="grid size-11 place-items-center rounded-full text-muted transition-colors hover:bg-blue-soft hover:text-fg"><Brand name={s.icon} class="size-[18px]" /></a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo with rotating glow border -->
+    <div class="rise relative mx-auto w-full max-w-[360px] [--d:.2s] lg:mx-0 lg:ml-auto">
+      <div aria-hidden="true" class="absolute -inset-10 -z-10 rounded-full bg-blue-sky/25 blur-3xl"></div>
+      <div class="glow-border rounded-[30px] p-px">
+        <div class="group relative aspect-[4/5] overflow-hidden rounded-[29px] bg-raised">
+          {profile.photo
+            ? <img src={profile.photo} alt={profile.name} width="288" height="288" fetchpriority="high" class="size-full scale-[1.02] object-cover object-[50%_25%] transition duration-700 group-hover:scale-[1.05]" />
+            : <div class="grid size-full place-items-center text-[110px] font-semibold tracking-[-0.06em] text-faint">{profile.initials}</div>}
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0b1a4a]/80 via-[#0b1a4a]/25 to-transparent"></div>
+          <div class="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3 text-white">
+            <div>
+              <p class="text-[15px] font-semibold">{profile.name}</p>
+              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-white/75">{role}</p>
+            </div>
+            <span class="grid size-9 place-items-center rounded-full bg-blue text-white shadow-[0_6px_16px_-4px_rgba(37,99,235,0.8)]"><Icon name="code" class="size-4" stroke={2} /></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="frame mt-20 lg:mt-24">
+    <dl class="rise grid grid-cols-2 border-y border-hair [--d:.32s] lg:grid-cols-4">
+      {stats.map((s, i) => (
+        <div class:list={['px-1 py-7 sm:px-6', i % 2 === 1 && 'border-l border-hair', i >= 2 && 'border-t border-hair lg:border-t-0', i === 2 && 'lg:border-l']}>
+          <dd class="text-shine text-[40px] font-semibold leading-none tracking-[-0.05em] sm:text-[52px]">{s.v}</dd>
+          <dt class="label mt-3 !text-[11px]">{s.k}</dt>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/site';
+---
+<Base title={`Page not found | ${profile.name}`} description="This page doesn’t exist." noindex>
+  <section class="relative isolate grid min-h-[80vh] place-items-center overflow-hidden px-5 pt-[100px] text-center">
+    <div aria-hidden="true" class="bg-grid absolute inset-0 -z-10"></div>
+    <div class="flex flex-col items-center gap-4">
+      <p class="label">Error 404</p>
+      <h1 class="text-shine text-[48px] font-semibold tracking-[-0.05em] sm:text-[72px]">Page not found.</h1>
+      <a href="/" class="mt-2 inline-flex h-12 items-center rounded-full bg-blue px-6 text-[14px] font-semibold text-white">Back to home</a>
+    </div>
+  </section>
+</Base>

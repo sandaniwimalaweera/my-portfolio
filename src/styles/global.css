@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* White & blue: clean white canvas, navy text, blue accents and glows. */
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-raised: #f3f7ff;
+  --color-fg: #0b1220;
+  --color-soft: #334155;
+  --color-muted: #475569;
+  --color-dim: #64748b;
+  --color-faint: #cbd5e1;
+  --color-hair: rgba(15, 23, 42, 0.09);
+
+  --color-blue: #2563eb;
+  --color-blue-deep: #1d4ed8;
+  --color-blue-sky: #60a5fa;
+  --color-blue-soft: #eef4ff;
+
+  /* kept for shared bits */
+  --color-ink: #0b1220;
+  --color-line: rgba(15, 23, 42, 0.09);
+
+  --container-frame: 76rem;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; color-scheme: light; }
+  body { @apply bg-bg font-sans text-fg antialiased; letter-spacing: -0.011em; }
+  ::selection { background: #2563eb; color: #fff; }
+}
+
+@utility frame { @apply mx-auto w-full max-w-frame px-5 sm:px-8; }
+
+/* Navy → blue gradient text */
+@utility text-shine {
+  background: linear-gradient(100deg, #0b1220 0%, #1e3a8a 45%, #2563eb 75%, #60a5fa 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Card: hairline border, faint top light */
+@utility panel {
+  @apply relative overflow-hidden rounded-3xl border border-hair bg-surface shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-24px_rgba(37,99,235,0.25)];
+  background-image: linear-gradient(180deg, rgba(37,99,235,0.035), transparent 45%);
+}
+
+/* Mono section label, e.g. "01 / About" */
+@utility label {
+  @apply font-mono text-[12px] uppercase tracking-[0.18em] text-blue;
+}
+
+/* Cursor spotlight on cards (position set by a small script in Base) */
+.spot::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 0;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(37,99,235,0.10), transparent 60%);
+  transition: opacity 0.4s var(--ease-soft);
+}
+.spot:hover::before { opacity: 1; }
+.spot > * { position: relative; z-index: 1; }
+@media (hover: hover) {
+  .spot { transition: border-color 0.4s var(--ease-soft), transform 0.4s var(--ease-soft); }
+  .spot:hover { border-color: rgba(37, 99, 235, 0.35); transform: translateY(-3px); }
+}
+
+/* Slowly rotating glow border (photo frame) */
+@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.glow-border {
+  background: conic-gradient(from var(--angle), rgba(96,165,250,0.25) 0deg, #2563eb 70deg, rgba(96,165,250,0.25) 150deg, rgba(96,165,250,0.25) 360deg);
+  animation: rotate-glow 7s linear infinite;
+}
+@keyframes rotate-glow { to { --angle: 360deg; } }
+
+/* Background grid that fades out */
+.bg-grid {
+  background-image: linear-gradient(to right, rgba(37,99,235,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(37,99,235,0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* Entrances */
+.rise { animation: rise 0.9s var(--ease-soft) var(--d, 0s) both; }
+@keyframes rise { from { opacity: 0; translate: 0 24px; filter: blur(6px); } to { opacity: 1; translate: 0; filter: blur(0); } }
+[data-reveal] { opacity: 0; translate: 0 24px; transition: opacity 0.8s var(--ease-soft), translate 0.8s var(--ease-soft); transition-delay: var(--d, 0s); }
+[data-reveal].is-in { opacity: 1; translate: 0; }
+
+/* Header + nav state (layout unchanged, colours for dark) */
+[data-header].scrolled { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(15,23,42,0.08); }
+[data-nav].is-active { color: #0b1220; font-weight: 600; }
+[data-nav].is-active::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal] { opacity: 1; translate: 0; }
+}
