@@ -41,7 +41,7 @@ export const facts = [
 ];
 
 export const seo = {
-  siteUrl: 'https://example.dev', // TODO: your domain, keep in sync with astro.config.mjs
+  siteUrl: 'https://sandani.builtx.dev', // keep in sync with astro.config.mjs
   title: `${profile.name} | Portfolio`,
   description: `${profile.name}, ${profile.headline}. Full stack web apps with Angular, Spring Boot, React, Next.js and Node.js.`,
 };
