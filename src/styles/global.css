@@ -7,7 +7,7 @@
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
-  --color-bg: #ffffff;
+  --color-bg: #f5f8ff;
   --color-surface: #ffffff;
   --color-raised: #f3f7ff;
   --color-fg: #0b1220;
@@ -46,7 +46,7 @@
 
 /* Card: hairline border, faint top light */
 @utility panel {
-  @apply relative overflow-hidden rounded-3xl border border-hair bg-surface shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-24px_rgba(37,99,235,0.25)];
+  @apply relative overflow-hidden rounded-[10px] border border-hair bg-surface shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-24px_rgba(37,99,235,0.25)];
   background-image: linear-gradient(180deg, rgba(37,99,235,0.035), transparent 45%);
 }
 

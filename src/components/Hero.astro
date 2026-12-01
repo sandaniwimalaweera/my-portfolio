@@ -6,12 +6,11 @@ const [first, ...rest] = profile.name.split(' ');
 const role = profile.headline.split('|')[0].trim();
 const stats = [
   { v: '1+', k: 'Year in industry' },
-  { v: '3.45', k: 'GPA · BSc (Hons) IT' },
   { v: `${projects.length}`, k: 'Projects shipped' },
   { v: `${certifications.length}`, k: 'Certifications' },
 ];
 ---
-<section id="home" class="relative isolate overflow-hidden pt-[128px] lg:pt-[150px]">
+<section id="home" class="relative isolate overflow-hidden pb-16 pt-[128px] lg:pb-20 lg:pt-[150px]">
   <div aria-hidden="true" class="bg-grid absolute inset-0 -z-10"></div>
   <div aria-hidden="true" class="absolute left-1/2 top-[-260px] -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-blue-sky/25 blur-[120px]"></div>
 
@@ -25,17 +24,17 @@ const stats = [
           <span class="grid size-7 place-items-center rounded-full bg-white text-blue shadow-sm"><Icon name="globe" class="size-4" stroke={2} /></span>Web Developer
         </li>
       </ul>
-      <h1 class="rise text-shine mt-7 pb-2 text-[58px] font-semibold leading-[0.9] tracking-[-0.06em] [--d:.08s] sm:text-[88px] lg:text-[104px]">
+      <h1 class="rise text-shine mt-7 pb-2 text-[46px] font-semibold leading-[0.95] tracking-[-0.055em] [--d:.08s] sm:text-[68px] lg:text-[82px]">
         {first}<br />{rest.join(' ')}
       </h1>
       <p class="rise mt-6 max-w-[560px] text-[17px] leading-[1.6] text-muted [--d:.16s] sm:text-[18px]">
         <span class="text-fg">Full stack developer</span> building reliable web apps, from Angular and Spring Boot platforms to offline-first React apps and practical AI tools.
       </p>
       <div class="rise mt-9 flex flex-wrap items-center gap-3 [--d:.24s]">
-        <a href="#projects" class="group inline-flex h-12 items-center gap-2.5 rounded-full bg-blue px-6 text-[14px] font-semibold text-white shadow-[0_12px_30px_-10px_rgba(37,99,235,0.7)] transition-all hover:bg-blue-deep">
+        <a href="#projects" class="group inline-flex h-12 items-center gap-2.5 rounded-md bg-blue px-6 text-[14px] font-semibold text-white shadow-[0_12px_30px_-10px_rgba(37,99,235,0.7)] transition-all hover:bg-blue-deep">
           View my work <Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-0.5" stroke={2} />
         </a>
-        <a href="#contact" class="inline-flex h-12 items-center rounded-full border border-hair px-6 text-[14px] font-semibold text-fg transition-colors hover:bg-blue-soft">Get in touch</a>
+        <a href="#contact" class="inline-flex h-12 items-center rounded-md border border-hair px-6 text-[14px] font-semibold text-fg transition-colors hover:bg-blue-soft">Get in touch</a>
         <span class="mx-1 hidden h-6 w-px bg-hair sm:block"></span>
         <div class="flex gap-1">
           {socials.map((s) => (
@@ -48,8 +47,8 @@ const stats = [
     <!-- Photo with rotating glow border -->
     <div class="rise relative mx-auto w-full max-w-[360px] [--d:.2s] lg:mx-0 lg:ml-auto">
       <div aria-hidden="true" class="absolute -inset-10 -z-10 rounded-full bg-blue-sky/25 blur-3xl"></div>
-      <div class="glow-border rounded-[30px] p-px">
-        <div class="group relative aspect-[4/5] overflow-hidden rounded-[29px] bg-raised">
+      <div class="glow-border rounded-[12px] p-px">
+        <div class="group relative aspect-[4/5] overflow-hidden rounded-[11px] bg-raised">
           {profile.photo
             ? <img src={profile.photo} alt={profile.name} width="288" height="288" fetchpriority="high" class="size-full scale-[1.02] object-cover object-[50%_25%] transition duration-700 group-hover:scale-[1.05]" />
             : <div class="grid size-full place-items-center text-[110px] font-semibold tracking-[-0.06em] text-faint">{profile.initials}</div>}
@@ -67,10 +66,10 @@ const stats = [
   </div>
 
   <!-- Stats strip -->
-  <div class="frame mt-20 lg:mt-24">
-    <dl class="rise grid grid-cols-2 border-y border-hair [--d:.32s] lg:grid-cols-4">
+  <div class="frame mt-16 lg:mt-20">
+    <dl class="rise grid grid-cols-3 border-y border-hair [--d:.32s]">
       {stats.map((s, i) => (
-        <div class:list={['px-1 py-7 sm:px-6', i % 2 === 1 && 'border-l border-hair', i >= 2 && 'border-t border-hair lg:border-t-0', i === 2 && 'lg:border-l']}>
+        <div class:list={['px-1 py-7 sm:px-6', i > 0 && 'border-l border-hair pl-4']}>
           <dd class="text-shine text-[40px] font-semibold leading-none tracking-[-0.05em] sm:text-[52px]">{s.v}</dd>
           <dt class="label mt-3 !text-[11px]">{s.k}</dt>
         </div>

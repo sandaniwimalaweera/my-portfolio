@@ -7,7 +7,7 @@ export const profile = {
   name: 'Sandani Wimalaweera',
   firstName: 'Sandani', // shown big in the hero ("Hi, I'm ___") and as the logo
   initials: 'SW', // shown when there's no photo
-  headline: 'Associate Software Engineer | Full Stack Developer',
+  headline: 'Full Stack Developer',
   intro: 'Full stack developer with a year of industry experience building and maintaining web applications in Agile teams, from Angular and Spring Boot platforms to offline-first React and Next.js apps.',
   about: [
     'I’m a **full stack developer** with one year of industry experience developing and maintaining web applications in Agile environments. I work across **JavaScript, TypeScript, React, Next.js, Node.js, Angular and Spring Boot**, with hands-on experience in **RESTful API development**, database management and building scalable web solutions.',
@@ -36,7 +36,7 @@ export const facts = [
   { icon: 'mail', label: 'Email', value: contact.email, wide: true },
   { icon: 'pin', label: 'Location', value: contact.location },
   ...(contact.phone ? [{ icon: 'phone', label: 'Phone', value: contact.phone }] : []),
-  { icon: 'cap', label: 'Education', value: 'BSc (Hons) in IT', sub: 'University of Kelaniya · GPA 3.45' },
+  { icon: 'cap', label: 'Education', value: 'BSc (Hons) in IT', sub: 'University of Kelaniya · 2023 – 2026' },
   { icon: 'code', label: 'Experience', value: 'Full Stack Developer Intern', sub: 'X-venture Global Solutions · 1 year' },
 ];
 
@@ -227,7 +227,7 @@ export const projects = [
 ];
 
 export const education = [
-  { degree: 'BSc (Hons) in Information Technology', school: 'Department of Industrial Management, Faculty of Science, University of Kelaniya', period: '2023 – 2026', note: 'GPA: 3.45' },
+  { degree: 'BSc (Hons) in Information Technology', school: 'Department of Industrial Management, Faculty of Science, University of Kelaniya', period: '2023 – 2026', note: '' },
   { degree: 'Full Stack Developer Course', school: 'Centre for Open and Distance Learning (CODL), University of Moratuwa', period: '2022', note: 'Front-end web development · Server-side programming · Python' },
 ];
 

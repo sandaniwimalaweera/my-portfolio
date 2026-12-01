@@ -1,0 +1,48 @@
+---
+// Mid-page call to action, shown after the projects.
+import Icon from './Icon.astro';
+import Brand from './Brand.astro';
+import { profile, socials } from '../data/site';
+const github = socials.find((s) => s.icon === 'github');
+---
+<section class="bg-[linear-gradient(180deg,#f5f8ff_0%,#f5f8ff_100%)] pb-6 pt-2 lg:pb-8">
+  <div class="frame">
+    <div class="relative isolate overflow-hidden rounded-[12px] bg-[linear-gradient(135deg,#0b1a4a_0%,#132a6b_60%,#1d4ed8_140%)] px-7 py-12 text-white shadow-[0_30px_60px_-30px_rgba(11,26,74,0.7)] sm:px-12 lg:px-16 lg:py-16" data-reveal>
+      <!-- glow + grid -->
+      <div aria-hidden="true" class="absolute -right-24 -top-32 -z-10 size-[420px] rounded-full bg-blue/50 blur-[110px]"></div>
+      <div aria-hidden="true" class="absolute -bottom-40 -left-20 -z-10 size-[320px] rounded-full bg-blue-sky/25 blur-[100px]"></div>
+      <div aria-hidden="true" class="absolute inset-0 -z-10 opacity-50 [background-image:linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(90deg,transparent,#000_60%)]"></div>
+
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.3fr_auto] lg:gap-16">
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-md bg-white/10 px-3 py-1.5 text-[12.5px] font-semibold text-blue-100 ring-1 ring-white/15">
+            <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-blue-sky opacity-75"></span><span class="relative inline-flex size-2 rounded-full bg-blue-sky"></span></span>
+            Open to new roles
+          </p>
+          <h2 class="mt-5 max-w-[640px] text-[34px] font-semibold leading-[1.05] tracking-[-0.045em] sm:text-[46px]">
+            Looking for a <span class="bg-[linear-gradient(100deg,#93c5fd,#60a5fa_50%,#dbeafe)] bg-clip-text text-transparent">full stack developer?</span>
+          </h2>
+          <p class="mt-4 max-w-[560px] text-[16px] leading-[1.65] text-blue-100/80">
+            I’m open to Associate Software Engineer and full stack roles. I’d love to hear what your team is building and how I can help.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
+          <a href="#contact" class="group inline-flex h-12 items-center justify-center gap-2.5 rounded-md bg-blue px-7 text-[14.5px] font-semibold text-white shadow-[0_12px_30px_-10px_rgba(37,99,235,0.9)] transition-colors hover:bg-blue-deep">
+            Hire me <Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-0.5" stroke={2} />
+          </a>
+          {profile.resume && (
+            <a href={profile.resume} download class="inline-flex h-12 items-center justify-center gap-2.5 rounded-md bg-white px-7 text-[14.5px] font-semibold text-[#0b1a4a] transition-colors hover:bg-blue-50">
+              <Icon name="download" class="size-4" stroke={2} />Download CV
+            </a>
+          )}
+          {github && (
+            <a href={github.href} target="_blank" rel="noopener" class="inline-flex h-12 items-center justify-center gap-2.5 rounded-md border border-white/25 px-7 text-[14.5px] font-semibold text-white transition-colors hover:bg-white/10">
+              <Brand name="github" class="size-4" />View my GitHub
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

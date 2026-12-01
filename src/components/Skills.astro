@@ -3,9 +3,11 @@ import SectionHead from './SectionHead.astro';
 import Brand from './Brand.astro';
 import { skills, softSkills } from '../data/site';
 ---
-<section id="skills" class="scroll-mt-24 pt-28 lg:pt-36">
+<section id="skills" class="relative isolate scroll-mt-24 overflow-hidden bg-[linear-gradient(160deg,#0b1a4a_0%,#132a6b_55%,#1d4ed8_130%)] py-20 lg:py-24">
+  <div aria-hidden="true" class="bg-grid absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)]"></div>
+  <div aria-hidden="true" class="absolute -right-40 -top-40 -z-10 size-[520px] rounded-full bg-blue/40 blur-[120px]"></div>
   <div class="frame">
-    <SectionHead n="03" label="Skills" title="The stack I<br />build with." note="Languages, frameworks and tools I use from the database to the browser." />
+    <SectionHead dark n="03" label="Skills" title="The stack I<br />build with." note="Languages, frameworks and tools I use from the database to the browser." />
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {skills.map((g, i) => (
         <div class="panel spot p-6 sm:p-7" data-reveal style={`--d:${(i % 3) * 0.06}s`}>
@@ -16,7 +18,7 @@ import { skills, softSkills } from '../data/site';
           <ul class="mt-5 grid grid-cols-2 gap-x-3 gap-y-3.5">
             {g.items.map((s) => (
               <li class="flex min-w-0 items-center gap-2.5 text-[13.5px] text-soft">
-                <span class="grid size-7 shrink-0 place-items-center rounded-lg border border-hair bg-blue-soft text-fg"><Brand name={s.logo} class="size-3.5" /></span>
+                <span class="grid size-7 shrink-0 place-items-center rounded-md border border-hair bg-blue-soft text-fg"><Brand name={s.logo} class="size-3.5" /></span>
                 <span class="truncate">{s.name}</span>
               </li>
             ))}

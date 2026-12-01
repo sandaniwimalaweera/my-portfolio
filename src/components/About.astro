@@ -10,7 +10,7 @@ const details = [
   { icon: 'mail', k: 'Email', v: contact.email, href: `mailto:${contact.email}` },
 ];
 ---
-<section id="about" class="scroll-mt-24 pt-28 lg:pt-36">
+<section id="about" class="scroll-mt-24 bg-[linear-gradient(180deg,#f5f8ff_0%,#eaf1ff_100%)] py-20 lg:py-24">
   <div class="frame">
     <SectionHead n="01" label="About" title="I turn ideas into<br />reliable software." />
     <div class="grid grid-cols-1 gap-12 lg:grid-cols-[220px_1fr_0.8fr] lg:gap-10">
@@ -21,7 +21,7 @@ const details = [
       <dl class="divide-y divide-hair border-y border-hair" data-reveal style="--d:.08s">
         {details.map((d) => (
           <div class="flex gap-4 py-4">
-            <span class="grid size-9 shrink-0 place-items-center rounded-xl border border-hair bg-blue-soft text-soft"><Icon name={d.icon} class="size-4" stroke={1.8} /></span>
+            <span class="grid size-9 shrink-0 place-items-center rounded-md border border-hair bg-blue-soft text-soft"><Icon name={d.icon} class="size-4" stroke={1.8} /></span>
             <div class="min-w-0">
               <dt class="label !text-[10.5px]">{d.k}</dt>
               <dd class="mt-1 text-[14.5px] font-medium [overflow-wrap:anywhere]">{d.href ? <a href={d.href} class="hover:underline">{d.v}</a> : d.v}</dd>

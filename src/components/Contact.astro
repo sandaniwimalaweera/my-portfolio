@@ -3,22 +3,23 @@ import Icon from './Icon.astro';
 import Brand from './Brand.astro';
 import { contact, socials } from '../data/site';
 ---
-<section id="contact" class="relative isolate scroll-mt-24 overflow-hidden pb-24 pt-28 lg:pb-32 lg:pt-36">
-  <div aria-hidden="true" class="absolute bottom-[-280px] left-1/2 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-blue-sky/20 blur-[120px]"></div>
+<section id="contact" class="relative isolate scroll-mt-24 overflow-hidden bg-[linear-gradient(135deg,#1d4ed8_0%,#2563eb_45%,#3b82f6_75%,#60a5fa_110%)] py-20 text-white lg:py-28">
+  <div aria-hidden="true" class="absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_30%,transparent_80%)]"></div>
+  <div aria-hidden="true" class="absolute -top-40 left-1/2 -z-10 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-white/20 blur-[120px]"></div>
   <div class="frame">
-    <div class="border-t border-hair pt-6" data-reveal><p class="label">06 / Contact</p></div>
-    <div class="mt-16 flex flex-col items-center text-center" data-reveal>
-      <h2 class="text-shine max-w-[900px] pb-2 text-[48px] font-semibold leading-[0.95] tracking-[-0.055em] sm:text-[80px] lg:text-[104px]">Let’s build something together.</h2>
-      <p class="mt-6 max-w-[520px] text-[16px] leading-[1.65] text-muted">I’m looking for opportunities in software development. Reach out for a role, a project or just to say hi.</p>
+    <div class="border-t border-white/20 pt-6" data-reveal><p class="font-mono text-[12px] uppercase tracking-[0.18em] text-blue-100">06 / Contact</p></div>
+    <div class="mt-12 flex flex-col items-center text-center" data-reveal>
+      <h2 class="max-w-[900px] pb-2 text-[44px] font-semibold leading-[0.98] tracking-[-0.05em] sm:text-[68px] lg:text-[84px]">Let’s build something together.</h2>
+      <p class="mt-6 max-w-[520px] text-[16px] leading-[1.65] text-blue-50/85">I’m looking for opportunities in software development. Reach out for a role, a project or just to say hi.</p>
       <a href={`mailto:${contact.email}`} class="group mt-10 inline-flex items-center gap-3 text-[20px] font-medium tracking-[-0.02em] sm:text-[28px]">
         <span class="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover:bg-[length:100%_1px] [overflow-wrap:anywhere]">{contact.email}</span>
-        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-blue text-white transition-transform group-hover:rotate-45"><Icon name="arrow-up-right" class="size-5" stroke={2} /></span>
+        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-white text-blue transition-transform group-hover:rotate-45"><Icon name="arrow-up-right" class="size-5" stroke={2} /></span>
       </a>
       <div class="mt-10 flex flex-wrap justify-center gap-2">
         {socials.filter((s) => s.icon !== 'mail').map((s) => (
-          <a href={s.href} target="_blank" rel="noopener" class="inline-flex h-11 items-center gap-2 rounded-full border border-hair px-5 text-[14px] font-medium transition-colors hover:bg-blue-soft"><Brand name={s.icon} class="size-4" />{s.label}</a>
+          <a href={s.href} target="_blank" rel="noopener" class="inline-flex h-11 items-center gap-2 rounded-md bg-white px-5 text-[14px] font-semibold text-blue-deep shadow-[0_10px_24px_-12px_rgba(11,26,74,0.6)] transition-colors hover:bg-blue-50"><Brand name={s.icon} class="size-4" />{s.label}</a>
         ))}
-        {contact.phone && <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} class="inline-flex h-11 items-center gap-2 rounded-full border border-hair px-5 text-[14px] font-medium transition-colors hover:bg-blue-soft"><Icon name="phone" class="size-4" />{contact.phone}</a>}
+        {contact.phone && <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} class="inline-flex h-11 items-center gap-2 rounded-md border border-white/40 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-white/10"><Icon name="phone" class="size-4" />{contact.phone}</a>}
       </div>
     </div>
   </div>

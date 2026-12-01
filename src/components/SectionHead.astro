@@ -1,10 +1,10 @@
 ---
-// "01 / About" mono label + large gradient title.
-interface Props { n: string; label: string; title: string; note?: string }
-const { n, label, title, note } = Astro.props;
+// "01 / About" mono label + large gradient title. `dark` = white text for navy bands.
+interface Props { n: string; label: string; title: string; note?: string; dark?: boolean }
+const { n, label, title, note, dark = false } = Astro.props;
 ---
-<div class="mb-10 grid gap-5 border-t border-hair pt-6 lg:mb-14 lg:grid-cols-[220px_1fr_auto] lg:items-end" data-reveal>
-  <p class="label">{n} / {label}</p>
-  <h2 class="text-shine max-w-[720px] text-[36px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[52px]" set:html={title} />
-  {note && <p class="max-w-[300px] text-[14px] leading-[1.6] text-dim">{note}</p>}
+<div class:list={['mb-10 grid gap-5 border-t pt-6 lg:mb-12 lg:grid-cols-[220px_1fr_auto] lg:items-end', dark ? 'border-white/15' : 'border-blue/15']} data-reveal>
+  <p class:list={['label', dark && '!text-blue-sky']}>{n} / {label}</p>
+  <h2 class:list={['max-w-[720px] text-[36px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[52px]', dark ? 'bg-[linear-gradient(100deg,#ffffff_0%,#dbeafe_50%,#93c5fd_100%)] bg-clip-text text-transparent' : 'text-shine']} set:html={title} />
+  {note && <p class:list={['max-w-[300px] text-[14px] leading-[1.6]', dark ? 'text-blue-100/75' : 'text-dim']}>{note}</p>}
 </div>
