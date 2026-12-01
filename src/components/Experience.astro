@@ -1,26 +1,76 @@
 ---
 import SectionHead from './SectionHead.astro';
-import { experience } from '../data/site';
+import Icon from './Icon.astro';
+import Brand from './Brand.astro';
+import { experience, skills } from '../data/site';
+
+// Reuse the skill logos for the tech chips (falls back to a small dot).
+const logos = new Map(skills.flatMap((g) => g.items).map((i) => [i.name.toLowerCase(), i.logo]));
+const logoFor = (t: string) => logos.get(t.toLowerCase()) ?? { 'rest apis': 'link', agile: 'loop' }[t.toLowerCase()];
+const initials = (s: string) => s.replace(/[^A-Za-z\s-]/g, '').split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 ---
 <section id="experience" class="scroll-mt-24 bg-[linear-gradient(180deg,#eaf1ff_0%,#dde9ff_100%)] py-20 lg:py-24">
   <div class="frame">
     <SectionHead n="02" label="Experience" title="Where I’ve worked." />
-    <div class="space-y-4">
+    <div class="space-y-5">
       {experience.map((e) => (
-        <article class="panel spot grid grid-cols-1 gap-8 p-7 sm:p-10 lg:grid-cols-[220px_1fr]" data-reveal>
-          <div>
-            <p class="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">{e.period}</p>
-            <p class="mt-2 text-[13px] text-dim">{e.location}</p>
-          </div>
-          <div>
-            <h3 class="text-[26px] font-semibold tracking-[-0.035em] sm:text-[32px]">{e.role}</h3>
-            <p class="mt-1 text-[16px] text-muted">{e.company}</p>
-            <ul class="mt-7 grid gap-x-10 gap-y-3.5 md:grid-cols-2">
-              {e.points.map((p) => <li class="flex gap-3 text-[14.5px] leading-[1.6] text-muted"><span class="mt-[10px] h-px w-3 shrink-0 bg-blue"></span>{p}</li>)}
+        <article class="group grid grid-cols-1 overflow-hidden rounded-[10px] border border-hair bg-surface shadow-[0_30px_60px_-35px_rgba(29,78,216,0.45)] transition-shadow duration-300 hover:shadow-[0_40px_70px_-35px_rgba(29,78,216,0.6)] lg:grid-cols-[300px_1fr]" data-reveal>
+          <!-- Side panel -->
+          <aside class="relative isolate overflow-hidden bg-[linear-gradient(160deg,#0b1a4a_0%,#132a6b_60%,#1d4ed8_150%)] p-7 text-white sm:p-9">
+            <div aria-hidden="true" class="absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-blue/50 blur-3xl"></div>
+            <div aria-hidden="true" class="absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:28px_28px]"></div>
+
+            <div class="flex items-center gap-3">
+              <span class="grid size-12 place-items-center rounded-md bg-white text-[17px] font-bold tracking-[-0.04em] text-blue-deep shadow-[0_8px_20px_-8px_rgba(0,0,0,0.5)]">{initials(e.company)}</span>
+              <span class="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 text-[11.5px] font-semibold text-blue-100 ring-1 ring-white/15">
+                <span class="size-1.5 rounded-full bg-blue-sky"></span>Internship
+              </span>
+            </div>
+            <p class="mt-6 text-[17px] font-semibold leading-snug tracking-[-0.02em]">{e.company}</p>
+
+            <dl class="mt-7 space-y-3.5 border-t border-white/15 pt-6 text-[13.5px]">
+              <div class="flex items-center gap-3">
+                <span class="grid size-8 place-items-center rounded-md bg-white/10 text-blue-sky"><Icon name="calendar" class="size-4" /></span>
+                <div><dt class="sr-only">Period</dt><dd class="font-mono text-[12px] uppercase tracking-[0.08em] text-white">{e.period}</dd></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="grid size-8 place-items-center rounded-md bg-white/10 text-blue-sky"><Icon name="pin" class="size-4" /></span>
+                <div><dt class="sr-only">Location</dt><dd class="text-blue-100/85">{e.location}</dd></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="grid size-8 place-items-center rounded-md bg-white/10 text-blue-sky"><Icon name="star" class="size-4" /></span>
+                <div><dt class="sr-only">Duration</dt><dd class="text-blue-100/85">1 year · Full time</dd></div>
+              </div>
+            </dl>
+          </aside>
+
+          <!-- Details -->
+          <div class="p-7 sm:p-10">
+            <p class="label">Role</p>
+            <h3 class="mt-2 text-[26px] font-semibold tracking-[-0.035em] text-fg sm:text-[32px]">{e.role}</h3>
+
+            <ul class="mt-7 grid gap-3 md:grid-cols-2">
+              {e.points.map((p) => (
+                <li class="flex gap-3 rounded-md border border-hair bg-raised/60 md:odd:last:col-span-2 p-4 text-[14.5px] leading-[1.55] text-soft transition-colors hover:border-blue/30 hover:bg-blue-soft">
+                  <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-blue text-white"><Icon name="check" class="size-3.5" stroke={2.5} /></span>
+                  {p}
+                </li>
+              ))}
             </ul>
-            <ul class="mt-8 flex flex-wrap gap-2 border-t border-hair pt-6">
-              {e.tech.map((t) => <li class="rounded-full border border-hair px-3 py-1 font-mono text-[11.5px] text-soft">{t}</li>)}
-            </ul>
+
+            <div class="mt-8 border-t border-hair pt-6">
+              <p class="label !text-[11px]">Tech used</p>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {e.tech.map((t) => {
+                  const logo = logoFor(t);
+                  return (
+                    <li class="inline-flex items-center gap-1.5 rounded-md border border-blue/15 bg-blue-soft px-2.5 py-1.5 text-[12.5px] font-medium text-blue-deep">
+                      {logo ? <Brand name={logo} class="size-3.5" /> : <span class="size-1.5 rounded-full bg-blue"></span>}{t}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </article>
       ))}

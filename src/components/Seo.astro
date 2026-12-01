@@ -1,26 +1,131 @@
 ---
-import { seo, profile } from '../data/site';
-export interface Props { title?: string; description?: string; image?: string; type?: 'website' | 'article'; noindex?: boolean }
-const { title = seo.title, description = seo.description, image, type = 'website', noindex = false } = Astro.props;
+// Everything search engines and social sites read: title, description, canonical URL,
+// Open Graph / Twitter cards, icons and schema.org structured data (JSON-LD).
+import { seo, profile, contact, socials, experience, education, skills, projects } from '../data/site';
+export interface Props { title?: string; description?: string; image?: string; imageAlt?: string; type?: 'website' | 'profile' | 'article'; noindex?: boolean }
+const {
+  title = seo.title,
+  description = seo.description,
+  image = seo.image,
+  imageAlt = seo.imageAlt,
+  type = 'profile',
+  noindex = false,
+} = Astro.props;
+
 const site = Astro.site ?? new URL(seo.siteUrl);
+const home = new URL('/', site).href;
 const path = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/(.)\/$/, '$1');
 const canonical = new URL(path, site).href;
-const imageUrl = image ? new URL(image, site).href : undefined;
-const person = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, jobTitle: profile.headline, url: seo.siteUrl };
+const imageUrl = new URL(image, site).href;
+const [givenName, ...familyParts] = profile.name.split(' ');
+const sameAs = socials.filter((s) => s.href.startsWith('http')).map((s) => s.href);
+const job = experience[0];
+
+// One connected graph: the site, the profile page on it, and the person it is about.
+const personId = `${home}#person`;
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      url: home,
+      name: `${profile.name} Portfolio`,
+      description: seo.description,
+      inLanguage: 'en',
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${home}#profilepage`,
+      url: home,
+      name: seo.title,
+      description: seo.description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${home}#website` },
+      mainEntity: { '@id': personId },
+      primaryImageOfPage: new URL(seo.image, site).href,
+      dateModified: new Date().toISOString().slice(0, 10),
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: profile.name,
+      givenName,
+      familyName: familyParts.join(' '),
+      jobTitle: profile.headline,
+      description: profile.intro,
+      url: home,
+      image: new URL(profile.photo || seo.image, site).href,
+      email: `mailto:${contact.email}`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Colombo', addressCountry: 'LK' },
+      sameAs,
+      ...(job && { worksFor: { '@type': 'Organization', name: job.company } }),
+      alumniOf: education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school.split(',').pop()!.trim() })),
+      hasCredential: education.map((e) => ({ '@type': 'EducationalOccupationalCredential', name: e.degree, credentialCategory: 'degree' })),
+      knowsAbout: [...new Set(skills.flatMap((g) => g.items.map((i) => i.name)))],
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: 'Full Stack Developer',
+        occupationLocation: { '@type': 'City', name: 'Colombo' },
+        skills: skills.map((g) => g.group).join(', '),
+      },
+      owns: projects.map((p) => ({
+        '@type': 'CreativeWork',
+        name: p.name,
+        description: p.summary,
+        ...(p.demo.startsWith('http') && { url: p.demo }),
+        ...(p.image && { image: new URL(p.image, site).href }),
+        keywords: p.stack.join(', '),
+      })),
+    },
+  ],
+};
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
-{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+<meta name="author" content={profile.name} />
+<meta name="keywords" content={seo.keywords.join(', ')} />
+{noindex
+  ? <meta name="robots" content="noindex, follow" />
+  : <>
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <link rel="canonical" href={canonical} />
+    </>}
+
+<!-- Open Graph (LinkedIn, Facebook, WhatsApp, Slack…) -->
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content={profile.name} />
+<meta property="og:site_name" content={`${profile.name} Portfolio`} />
+<meta property="og:locale" content="en_US" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-{imageUrl && <meta property="og:image" content={imageUrl} />}
-<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:secure_url" content={imageUrl} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+{type === 'profile' && <>
+  <meta property="profile:first_name" content={givenName} />
+  <meta property="profile:last_name" content={familyParts.join(' ')} />
+</>}
+
+<!-- X / Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<!-- Icons & app -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<meta name="theme-color" content="#09090b" />
-<script type="application/ld+json" set:html={JSON.stringify(person)} />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#2563eb" />
+<meta name="color-scheme" content="light" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+{!noindex && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}

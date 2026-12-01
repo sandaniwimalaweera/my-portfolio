@@ -50,7 +50,7 @@ const stats = [
       <div class="glow-border rounded-[12px] p-px">
         <div class="group relative aspect-[4/5] overflow-hidden rounded-[11px] bg-raised">
           {profile.photo
-            ? <img src={profile.photo} alt={profile.name} width="288" height="288" fetchpriority="high" class="size-full scale-[1.02] object-cover object-[50%_25%] transition duration-700 group-hover:scale-[1.05]" />
+            ? <img src={profile.photo} alt={`${profile.name}, ${role}`} width="288" height="288" fetchpriority="high" class="size-full scale-[1.02] object-cover object-[50%_25%] transition duration-700 group-hover:scale-[1.05]" />
             : <div class="grid size-full place-items-center text-[110px] font-semibold tracking-[-0.06em] text-faint">{profile.initials}</div>}
           <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0b1a4a]/80 via-[#0b1a4a]/25 to-transparent"></div>
           <div class="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3 text-white">

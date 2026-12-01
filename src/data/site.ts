@@ -42,8 +42,17 @@ export const facts = [
 
 export const seo = {
   siteUrl: 'https://sandani.builtx.dev', // keep in sync with astro.config.mjs
-  title: `${profile.name} | Portfolio`,
-  description: `${profile.name}, ${profile.headline}. Full stack web apps with Angular, Spring Boot, React, Next.js and Node.js.`,
+  // ~50-60 characters: what shows as the blue link in Google
+  title: `${profile.name} | Full Stack Developer in Sri Lanka`,
+  // ~150-160 characters: the grey text under the link in Google
+  description: `${profile.name}, full stack developer in Colombo, Sri Lanka. Web apps with Angular, Spring Boot, React, Next.js and Node.js. Projects, skills and experience.`,
+  image: '/og.png', // 1200x630 share image for LinkedIn, WhatsApp, X…
+  imageAlt: `${profile.name}, Full Stack Developer`,
+  keywords: [
+    profile.name, 'Sandani', 'Wimalaweera', 'full stack developer', 'web developer', 'software engineer',
+    'associate software engineer', 'Sri Lanka', 'Colombo', 'Angular', 'Spring Boot', 'React', 'Next.js',
+    'Node.js', 'TypeScript', 'portfolio', 'University of Kelaniya',
+  ],
 };
 
 export const nav = [
